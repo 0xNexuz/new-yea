@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Welcome to 2026, Friends ✨</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  max-width: 380px;
+  padding: 24px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ffd36e, #ff9f1c);
+  color: #111;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+button:active {
+  transform: scale(0.92);
+}
+
+.section {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.1);
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 16px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 20; i++) {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = 4 + Math.random() * 6 + "s";
+  s.innerText = "✨";
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="card">
+  <h1>🎆 Welcome to 2026</h1>
+  <p>A year of growth, friendship, faith, and becoming.</p>
+
+  <div class="section">
+    <h3>🌱 Daily Affirmation</h3>
+    <p id="affirmation"></p>
+  </div>
+
+  <div class="section">
+    <h3>📖 Bible Verse of the Day</h3>
+    <p id="verse"></p>
+  </div>
+
+  <button onclick="refresh()">See Tomorrow’s Message ✨</button>
+
+  <p style="margin-top:14px; font-size:12px; opacity:0.7">
+    Come back every day — this space grows with you 🤍
+  </p>
+</div>
+
+<script>
+const affirmations = [
+  "I am growing into the best version of myself.",
+  "I am surrounded by love and good people.",
+  "Today, I choose peace over pressure.",
+  "God’s plan for my life is unfolding perfectly.",
+  "I am resilient, capable, and deeply valued.",
+  "I am allowed to rest and still be successful.",
+  "My friendships are a blessing.",
+  "I trust the process, even when I don’t understand it.",
+  "I carry joy wherever I go.",
+  "I am becoming who I prayed to be."
+];
+
+const verses = [
+  "Jeremiah 29:11 — “For I know the plans I have for you,” declares the Lord.",
+  "Psalm 118:24 — “This is the day the Lord has made; let us rejoice.”",
+  "Proverbs 16:3 — “Commit to the Lord whatever you do.”",
+  "Isaiah 41:10 — “Do not fear, for I am with you.”",
+  "Romans 8:28 — “All things work together for good.”",
+  "Psalm 37:5 — “Commit your way to the Lord; trust Him.”",
+  "Joshua 1:9 — “Be strong and courageous.”",
+  "Philippians 4:6 — “Do not be anxious about anything.”"
+];
+
+function getDayOfYear() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const diff = now - start;
+  return Math.floor(diff / (1000 * 60 * 60 * 24));
+}
+
+function showDaily() {
+  const day = getDayOfYear();
+  document.getElementById("affirmation").innerText =
+    affirmations[day % affirmations.length];
+
+  document.getElementById("verse").innerText =
+    verses[day % verses.length];
+}
+
+function refresh() {
+  alert("Come back tomorrow — the message will be new 🌅");
+}
+
+showDaily();
+</script>
+
+</body>
+</html>
